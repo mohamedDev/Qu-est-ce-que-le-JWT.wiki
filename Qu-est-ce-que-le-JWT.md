@@ -77,7 +77,7 @@ Pour utiliser notre token, il faut tout d’abord le créer. Pour cela, il est n
 
 Pour traiter le token, on utilise un filter qui va l’extraire du header, le valider puis ajouter au contexte une authentication correspondant à l’utilisateur pour lequel le token a été émis : notre client est authentifié pour le reste de sa requête.
 
-![jwt-auth](jwt-auth.png)
+![jwt-auth](https://github.com/mohamedDev/Qu-est-ce-que-le-JWT/raw/master/jwt-auth.png)
 
 * Le contrôleur est assez simple : il envoie la demande d’authentification à un service et, si l’objet retourné est non null et que le service a validé l’authentification, il demande à un second service de créer notre token JWT à partir de l’objet Authentication. Il retourne ensuite le token créé comme contenu de la réponse.
 * Le service JwtTokenService sert à créer notre token ainsi qu’à le valider. Rien de spécial ici, on utilise simplement la librairie jjwt.
@@ -89,7 +89,7 @@ Le principal inconvénient des JWT est qu’ils ne peuvent pas être révoqués 
 
 Afin de limiter le risque de compromission longue, je vais vous proposer dans la suite de cet article un mécanisme se basant sur deux JWT. Le premier token est le même que précédemment et sert donc à nous authentifier à chaque requête via le header “Authorization”. Ce token aura par contre une durée de vie très faible, telle que 5 ou 10mn. Pour pallier cette durée de vie faible, on va émettre un second token avec une durée de vie plus longue (disons 1 mois) qui servira à “rafraîchir” le premier token une fois expiré. Ce token sera créé avec une information en plus, qui sera vérifiée à chaque demande de rafraîchissement de token. Cette information supplémentaire est enregistrée en base et diffère pour chaque utilisateur (salage). En cas de compromission de ce token, il suffit simplement de changer le sel stocké en base de données, ce qui invalidera notre token.
 
-![jwt-auth-2](jwt-auth-2.png)
+![jwt-auth-2](https://github.com/mohamedDev/Qu-est-ce-que-le-JWT/raw/master/jwt-auth-2.png)
 
 Il faut faire quelques changements pour adapter notre mécanisme.
 
