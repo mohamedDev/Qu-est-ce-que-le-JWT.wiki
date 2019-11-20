@@ -62,7 +62,7 @@ Token généré :
 
 > Header **.** Payload **.** Signature
 
-![jwt-tocken](jws-encodage-base64-et-hashage-hmac-sha256-1.png)
+![jwt-tocken](https://github.com/mohamedDev/Qu-est-ce-que-le-JWT/raw/master/jws-encodage-base64-et-hashage-hmac-sha256-1.png)
 
 Maintenant que l’on a notre token, utilisons-le pour nous authentifier !
 
